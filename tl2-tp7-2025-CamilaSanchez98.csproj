@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- <RootNamespace>tl2_tp7_2025_CamilaSanchez98</RootNamespace>  -->
+    <!--     
+      Define el namespace raíz del proyecto (el nombre base que usan todas tus clases).
+
+      Por defecto, el namespace raíz se llama igual que el nombre del proyecto.
+      Por ejemplo, si tu proyecto se llama TP7Distribuidora, tus clases se generarían con:
+
+      namespace TP7Distribuidora.Models;
+     -->
+  </PropertyGroup>
+    <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.10" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Data\Tienda.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <!-- 
+      Le dice al compilador que, cada vez que ejecutes el proyecto (dotnet run), copie el archivo Tienda.db 
+      (tu base de datos SQLite) a la carpeta de salida (bin/Debug/net8.0/). Cuando se ejecuta, como la la busca ahi, la encuentra
+   -->
+
+</Project>
