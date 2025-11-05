@@ -9,12 +9,9 @@ namespace DistribuidoraInsumosAPI.Controllers
     public class PresupuestoController : ControllerBase
     {
         private PresupuestoRepository _presupuestoRepository;
-        private ProductoRepository _productoRepository;
-
         public PresupuestoController()
         {
             _presupuestoRepository = new PresupuestoRepository();
-            _productoRepository = new ProductoRepository();
         }
 
         //Peticiones
@@ -40,12 +37,12 @@ namespace DistribuidoraInsumosAPI.Controllers
         [HttpPost("AgregarProducto/{idPresupuesto}")]
         public ActionResult AgregarProducto(int idPresupuesto, [FromBody] PresupuestoDetalle detalle)
         {
-            var productoEncontrado = _productoRepository.GetProductoById(detalle.producto.id);
+            var productoEncontrado = new ProductoRepository().GetProductoById(detalle.producto.id);
 
             if (productoEncontrado == null) return BadRequest("Producto NO existente");
 
-            _presupuestoRepository.AgregarProducto(idPresupuesto,detalle);
-            return Ok();
+            bool agregado = _presupuestoRepository.AgregarProducto(idPresupuesto,detalle);
+            return (agregado)? Ok():BadRequest("Producto NO agregado...error");
         }
         [HttpDelete("EliminarPresupuesto/{idPresupuesto}")]
         public ActionResult EliminarPresupuesto(int idPresupuesto)
