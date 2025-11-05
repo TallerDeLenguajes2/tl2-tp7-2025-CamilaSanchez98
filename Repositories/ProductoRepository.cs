@@ -6,9 +6,9 @@ namespace DistribuidoraInsumosAPI.Repositories
 {
     public class ProductoRepository
     {
-        private string cadenaConexion = "Data Source = Data/Tienda.db";
+        private string cadenaConexion = "Data Source = Data/Tienda_final.db";
 
-        public void CrearProducto(Producto producto) //recibe un objeto Producto
+        public bool CrearProducto(Producto producto) //recibe un objeto Producto
         {
 
             using var connection = new SqliteConnection(cadenaConexion);
@@ -18,12 +18,12 @@ namespace DistribuidoraInsumosAPI.Repositories
             using var command = new SqliteCommand(query, connection);
             command.Parameters.Add(new SqliteParameter("@descripcion", producto.descripcion));
             command.Parameters.Add(new SqliteParameter("@precio", producto.precio));
-            command.ExecuteNonQuery();
+            return command.ExecuteNonQuery() >0 ;
 
             // connection.Close(); NO HACE FALTA PORQUE USO "USING", se llama automaticamente el Dispose() al salir del bloque 
         }
 
-        public void ActualziarProducto(int idProducto, Producto productoModificado) //recibe id y objeto producto
+        public bool ActualziarProducto(int idProducto, Producto productoModificado) //recibe id y objeto producto
         {
             using var connection = new SqliteConnection(cadenaConexion);
             connection.Open();
@@ -33,7 +33,7 @@ namespace DistribuidoraInsumosAPI.Repositories
             command.Parameters.Add(new SqliteParameter("@id", idProducto));
             command.Parameters.Add(new SqliteParameter("@descripcion", productoModificado.descripcion));
             command.Parameters.Add(new SqliteParameter("@precio", productoModificado.precio));
-            command.ExecuteNonQuery();
+            return command.ExecuteNonQuery() >0;
         }
 
         public List<Producto> ListarProductos() //devuelve un lsit de productos REGISTRADOS
@@ -56,7 +56,7 @@ namespace DistribuidoraInsumosAPI.Repositories
             {
                 var producto = new Producto
                 {
-                    id = Convert.ToInt32(reader["id"]),
+                    id = Convert.ToInt32(reader["idProducto"]),
                     descripcion = reader["descripcion"].ToString(),
                     precio = Convert.ToInt32(reader["precio"])
 
@@ -114,7 +114,7 @@ namespace DistribuidoraInsumosAPI.Repositories
             return null;
         }
 
-        public void EliminarProducto(int idProducto)
+        public bool EliminarProducto(int idProducto)
         {
             using var connection = new SqliteConnection(cadenaConexion);
             connection.Open();
@@ -122,7 +122,7 @@ namespace DistribuidoraInsumosAPI.Repositories
             string query = "DELETE FROM Productos WHERE idProducto = @id";
             using var command = new SqliteCommand(query, connection);
             command.Parameters.Add(new SqliteParameter("@id", idProducto));
-            command.ExecuteNonQuery();
+            return command.ExecuteNonQuery() >0;
         }
     }
 }

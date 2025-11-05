@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Users\\Rasmuse\\Desktop\\Facultad\\taller2\\tp7\\mio\\tl2-tp7-2025-CamilaSanchez98\\tl2-tp7-2025-CamilaSanchez98.csproj": {}
+    "C:\\Users\\Rasmuse\\Desktop\\Facultad\\taller2\\tp7\\mio\\tl2-tp7-2025-CamilaSanchez98\\tl2-tp7-2025-CamilaSanchez98.csproj": {}
   },
   "projects": {
-    "c:\\Users\\Rasmuse\\Desktop\\Facultad\\taller2\\tp7\\mio\\tl2-tp7-2025-CamilaSanchez98\\tl2-tp7-2025-CamilaSanchez98.csproj": {
+    "C:\\Users\\Rasmuse\\Desktop\\Facultad\\taller2\\tp7\\mio\\tl2-tp7-2025-CamilaSanchez98\\tl2-tp7-2025-CamilaSanchez98.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\Rasmuse\\Desktop\\Facultad\\taller2\\tp7\\mio\\tl2-tp7-2025-CamilaSanchez98\\tl2-tp7-2025-CamilaSanchez98.csproj",
+        "projectUniqueName": "C:\\Users\\Rasmuse\\Desktop\\Facultad\\taller2\\tp7\\mio\\tl2-tp7-2025-CamilaSanchez98\\tl2-tp7-2025-CamilaSanchez98.csproj",
         "projectName": "tl2-tp7-2025-CamilaSanchez98",
-        "projectPath": "c:\\Users\\Rasmuse\\Desktop\\Facultad\\taller2\\tp7\\mio\\tl2-tp7-2025-CamilaSanchez98\\tl2-tp7-2025-CamilaSanchez98.csproj",
+        "projectPath": "C:\\Users\\Rasmuse\\Desktop\\Facultad\\taller2\\tp7\\mio\\tl2-tp7-2025-CamilaSanchez98\\tl2-tp7-2025-CamilaSanchez98.csproj",
         "packagesPath": "C:\\Users\\Rasmuse\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\Rasmuse\\Desktop\\Facultad\\taller2\\tp7\\mio\\tl2-tp7-2025-CamilaSanchez98\\obj\\",
+        "outputPath": "C:\\Users\\Rasmuse\\Desktop\\Facultad\\taller2\\tp7\\mio\\tl2-tp7-2025-CamilaSanchez98\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Rasmuse\\AppData\\Roaming\\NuGet\\NuGet.Config"

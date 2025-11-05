@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "SxZkq5Jv7Hg=",
+  "dgSpecHash": "a/LHjcAMkXI=",
   "success": true,
-  "projectFilePath": "c:\\Users\\Rasmuse\\Desktop\\Facultad\\taller2\\tp7\\mio\\tl2-tp7-2025-CamilaSanchez98\\tl2-tp7-2025-CamilaSanchez98.csproj",
+  "projectFilePath": "C:\\Users\\Rasmuse\\Desktop\\Facultad\\taller2\\tp7\\mio\\tl2-tp7-2025-CamilaSanchez98\\tl2-tp7-2025-CamilaSanchez98.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Rasmuse\\.nuget\\packages\\microsoft.data.sqlite\\9.0.10\\microsoft.data.sqlite.9.0.10.nupkg.sha512",
     "C:\\Users\\Rasmuse\\.nuget\\packages\\microsoft.data.sqlite.core\\9.0.10\\microsoft.data.sqlite.core.9.0.10.nupkg.sha512",

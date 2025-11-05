@@ -6,19 +6,47 @@ namespace DistribuidoraInsumosAPI.Repositories
 {
     public class PresupuestoRepository
     {
-        private string cadenaConexion = "Data Source = Data/Tienda.db";
+        private string cadenaConexion = "Data Source = Data/Tienda_final.db";
 
-        public void CrearPresupuesto(Presupuesto presupuesto)
+        public bool CrearPresupuesto(Presupuesto presupuesto)
         {
+            foreach (var detalleActual in presupuesto.detalle)
+            {
+                var encontrado = new ProductoRepository().GetProductoById(detalleActual.producto.id);
+                if (encontrado == null) return false;
+            }
             using var connection = new SqliteConnection(cadenaConexion);
             connection.Open();
 
-            string query = "INSERT INTO Presupuestos (nombreDestinaatario,fechaCreacion) VALUES (@nombreDelDestinatario,@fechaDeCreacion)"; //id AI
+            string query = "INSERT INTO Presupuestos (NombreDestinatario, FechaCreacion) VALUES (@nombre, @fecha)";
             using var command = new SqliteCommand(query, connection);
-            command.Parameters.Add(new SqliteParameter("@nombreDelDestinatario", presupuesto.nombreDestinatario));
-            command.Parameters.Add(new SqliteParameter("@fechaDeCreacion", presupuesto.fechaCreacion));
-            command.ExecuteNonQuery();
+            command.Parameters.Add(new SqliteParameter("@nombre", presupuesto.nombreDestinatario));
+            command.Parameters.Add(new SqliteParameter("@fecha", presupuesto.fechaCreacion));
+
+            int filas = command.ExecuteNonQuery();
+            if (filas == 0) return false;
+
+            //obtengo el ultimo ID generado de presupuesto (xq se cargó..)
+            // long idPresupuestoUltimo = command.LastInsertRowId; NO COMPATIBLE CON MI VERSION
+            
+            int idPresupuestoLast = (int)(long)new SqliteCommand("SELECT last_insert_rowid()", connection).ExecuteScalar();
+
+            // Insertar los detalles
+            foreach (var detalle in presupuesto.detalle)
+            {
+                string queryDetalle = "INSERT INTO PresupuestosDetalle (idPresupuesto, idProducto, Cantidad) VALUES (@idPres, @idProd, @cantidad)";
+                using var commandDetalle = new SqliteCommand(queryDetalle, connection);
+                commandDetalle.Parameters.Add(new SqliteParameter("@idPres", idPresupuestoLast));
+                commandDetalle.Parameters.Add(new SqliteParameter("@idProd", detalle.producto.id));
+                commandDetalle.Parameters.Add(new SqliteParameter("@cantidad", detalle.cantidad));
+
+                int filasDetalle = commandDetalle.ExecuteNonQuery();
+                if (filasDetalle == 0) return false;
+                filasDetalle = 0;
+            }
+            return true;
         }
+
         public List<Presupuesto> ListarPresupuestos()
         {
             using var connection = new SqliteConnection(cadenaConexion);
@@ -39,9 +67,9 @@ namespace DistribuidoraInsumosAPI.Repositories
             {
                 var presupuesto = new Presupuesto
                 {
-                    idPresupuesto = (reader["idPresupuesto"]!= DBNull.Value)? Convert.ToInt32(reader["id"]):0,
-                    nombreDestinatario = (reader["nombreDestinatario"] != DBNull.Value) ? reader["nombreDestinatario"].ToString(): string.Empty,
-                    fechaCreacion = (reader["fechaCreacion"] != DBNull.Value)? Convert.ToDateTime(reader["fechaCreacion"]): DateTime.MinValue
+                    idPresupuesto = (reader["idPresupuesto"]!= DBNull.Value)? Convert.ToInt32(reader["idPresupuesto"]):0,
+                    nombreDestinatario = (reader["NombreDestinatario"] != DBNull.Value) ? reader["NombreDestinatario"].ToString(): string.Empty,
+                    fechaCreacion = (reader["FechaCreacion"] != DBNull.Value)? Convert.ToDateTime(reader["FechaCreacion"]): DateTime.MinValue
                 };
                 presupuestos.Add(presupuesto);
             }
@@ -62,15 +90,31 @@ namespace DistribuidoraInsumosAPI.Repositories
             {
                 return new Presupuesto
                 {
-                    idPresupuesto = (reader["idPresupuesto"]!= DBNull.Value)? Convert.ToInt32(reader["id"]):0,
-                    nombreDestinatario = (reader["nombreDestinatario"] != DBNull.Value) ? reader["nombreDestinatario"].ToString(): string.Empty,
-                    fechaCreacion = (reader["fechaCreacion"] != DBNull.Value)? Convert.ToDateTime(reader["fechaCreacion"]): DateTime.MinValue
+                    idPresupuesto = (reader["idPresupuesto"] != DBNull.Value) ? Convert.ToInt32(reader["idPresupuesto"]) : 0,
+                    nombreDestinatario = (reader["NombreDestinatario"] != DBNull.Value) ? reader["NombreDestinatario"].ToString() : string.Empty,
+                    fechaCreacion = (reader["FechaCreacion"] != DBNull.Value) ? Convert.ToDateTime(reader["FechaCreacion"]) : DateTime.MinValue
                 };
             }
             return null;
         }
+        public bool AgregarProducto(int idPresupuesto, PresupuestoDetalle detalle)
+        {
+            using var connection = new SqliteConnection(cadenaConexion);
+            connection.Open();
 
-        public void EliminarPresupuesto(int idPresupuesto)
+            var presupuesto = new PresupuestoRepository().GetPresupuestoById(idPresupuesto); //C O N S U L T A R 
+            if (presupuesto == null) return false;
+
+            string query = "INSERT INTO PresupuestosDetalle (idProducto,idPresupuesto,Cantidad) VALUES (@idProd,@idPres,@cantidad)"; 
+            
+            using var command = new SqliteCommand(query, connection);
+            command.Parameters.Add(new SqliteParameter("@idProd",detalle.producto.id));
+            command.Parameters.Add(new SqliteParameter("@idPres",idPresupuesto));
+            command.Parameters.Add(new SqliteParameter("@cantidad",detalle.cantidad));
+            return command.ExecuteNonQuery() > 0;
+        }
+
+        public bool EliminarPresupuesto(int idPresupuesto)
         {
             using var connection = new SqliteConnection(cadenaConexion);
             connection.Open();
@@ -78,7 +122,7 @@ namespace DistribuidoraInsumosAPI.Repositories
             string query = "DELETE FROM Productos WHERE idPresupuesto = @id";
             using var command = new SqliteCommand(query, connection);
             command.Parameters.Add(new SqliteParameter("@id", idPresupuesto));
-            command.ExecuteNonQuery();
+            return command.ExecuteNonQuery() > 0;
         }
     }
 }

@@ -20,8 +20,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Data\Tienda.db">
+    <None Update="Data\Tienda_final.db">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <!-- <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory> -->
     </None>
   </ItemGroup>
   <!-- 
