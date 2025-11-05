@@ -37,10 +37,6 @@ namespace DistribuidoraInsumosAPI.Controllers
         [HttpPost("AgregarProducto/{idPresupuesto}")]
         public ActionResult AgregarProducto(int idPresupuesto, [FromBody] PresupuestoDetalle detalle)
         {
-            var productoEncontrado = new ProductoRepository().GetProductoById(detalle.producto.id);
-
-            if (productoEncontrado == null) return BadRequest("Producto NO existente");
-
             bool agregado = _presupuestoRepository.AgregarProducto(idPresupuesto,detalle);
             return (agregado)? Ok():BadRequest("Producto NO agregado...error");
         }

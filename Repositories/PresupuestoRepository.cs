@@ -99,10 +99,13 @@ namespace DistribuidoraInsumosAPI.Repositories
         }
         public bool AgregarProducto(int idPresupuesto, PresupuestoDetalle detalle)
         {
+            var encontrado = new ProductoRepository().GetProductoById(detalle.producto.id);
+            if (encontrado == null) return false;
+
             using var connection = new SqliteConnection(cadenaConexion);
             connection.Open();
 
-            var presupuesto = new PresupuestoRepository().GetPresupuestoById(idPresupuesto); //C O N S U L T A R 
+            var presupuesto = new PresupuestoRepository().GetPresupuestoById(idPresupuesto);
             if (presupuesto == null) return false;
 
             string query = "INSERT INTO PresupuestosDetalle (idProducto,idPresupuesto,Cantidad) VALUES (@idProd,@idPres,@cantidad)"; 
@@ -119,10 +122,20 @@ namespace DistribuidoraInsumosAPI.Repositories
             using var connection = new SqliteConnection(cadenaConexion);
             connection.Open();
 
-            string query = "DELETE FROM Productos WHERE idPresupuesto = @id";
-            using var command = new SqliteCommand(query, connection);
-            command.Parameters.Add(new SqliteParameter("@id", idPresupuesto));
-            return command.ExecuteNonQuery() > 0;
+            var presupuesto = new PresupuestoRepository().GetPresupuestoById(idPresupuesto);
+            if (presupuesto == null) return false;
+
+            string query0 = "DELETE FROM PresupuestosDetalle WHERE idPresupuesto = @id";
+            using var command0 = new SqliteCommand(query0, connection);
+            command0.Parameters.Add(new SqliteParameter("@id", idPresupuesto));
+
+            if(command0.ExecuteNonQuery() > 0){
+                string query = "DELETE FROM Presupuestos WHERE idPresupuesto = @id";
+                using var command = new SqliteCommand(query, connection);
+                command.Parameters.Add(new SqliteParameter("@id", idPresupuesto));
+                return command.ExecuteNonQuery() > 0;
+            }
+            return command0.ExecuteNonQuery()>0;
         }
     }
 }
