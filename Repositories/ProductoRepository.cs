@@ -113,7 +113,7 @@ namespace DistribuidoraInsumosAPI.Repositories
             }
             return null;
         }
-
+        //el gestor se encarga por medio del CASCADE de eliminar los que usan idProd como FK
         public bool EliminarProducto(int idProducto)
         {
             using var connection = new SqliteConnection(cadenaConexion);
@@ -122,7 +122,7 @@ namespace DistribuidoraInsumosAPI.Repositories
             string query = "DELETE FROM Productos WHERE idProducto = @id";
             using var command = new SqliteCommand(query, connection);
             command.Parameters.Add(new SqliteParameter("@id", idProducto));
-            return command.ExecuteNonQuery() >0;
+            return command.ExecuteNonQuery() > 0;
         }
     }
 }
